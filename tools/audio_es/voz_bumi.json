@@ -1,0 +1,12 @@
+{
+  "voice_id": "voice_6b319c7ebee08191b8afd35097c93ee8",
+  "language": "es",
+  "description": "Voz original masculina juvenil, amable, español latinoamericano neutro. Creada y guardada con autorización del usuario.",
+  "sample_text": "Hola, soy Bumi. ¡Feliz Año Nuevo!",
+  "audio_status": "WAV recuperado. Saludo hablado de 6 segundos disponible y copia PCM16 estereo de 16000 Hz preparada. Prueba con robot pendiente.",
+  "audio_files": [
+    "audio/saludo_es.wav",
+    "audio/saludo_es.mp3",
+    "audio/saludo_es_robot.wav"
+  ]
+}
