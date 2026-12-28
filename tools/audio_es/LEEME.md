@@ -90,3 +90,9 @@ La prueba con hardware y la persistencia del audio dentro del robot están pendi
 Agrega tres tareas y tres configuraciones de depuración, conservando las existentes.
 Guarda respaldo de `tasks.json` y `launch.json` en `.local-backups/audio-es-<fecha>/`.
 Si las tareas ya existen, el instalador se detiene para evitar sobrescribirlas.
+
+## Diagnóstico de audio y prueba del micrófono
+
+Ver [PRUEBAS_MANANA.md](PRUEBAS_MANANA.md) para el orden de pruebas, resultados y
+comandos. Se añadieron tareas y configuraciones de depuración para diagnóstico
+pasivo, captura de diez segundos, demostración sin robot y pruebas locales.
