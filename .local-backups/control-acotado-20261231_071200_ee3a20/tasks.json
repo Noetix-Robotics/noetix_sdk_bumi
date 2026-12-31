@@ -1,0 +1,656 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BUMI: configure",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "wsl-bumi"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "BUMI: build",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "wsl-bumi"
+      ],
+      "dependsOn": "BUMI: configure",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "BUMI: verify offline",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/verify_environment.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "dependsOn": "BUMI: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: telemetry DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/read_telemetry.py",
+        "--demo",
+        "--samples",
+        "3"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: telemetry ROBOT - solo lectura",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/read_telemetry.py",
+        "--robot",
+        "--timeout",
+        "15"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - comprobar entorno",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py",
+        "--sdk-check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - comprobar WAV",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - ROBOT - reproducir WAV",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py",
+        "--robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - diagnostico DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/diagnostico_audio.py",
+        "--demo",
+        "--seconds",
+        "1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - ROBOT - diagnostico",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/diagnostico_audio.py",
+        "--robot",
+        "--seconds",
+        "10",
+        "--timeout",
+        "15"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - ROBOT - microfono 10 s",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/diagnostico_audio.py",
+        "--robot",
+        "--microfono",
+        "--seconds",
+        "10",
+        "--timeout",
+        "15"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - pruebas locales",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/test_diagnostico_audio.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: control - pruebas locales",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/test_control_acotado.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control - comprobar binding sin DDS",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--check-env"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P32 - DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P32",
+        "--demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P32 - ROBOT - requiere perfil y armado",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P32",
+        "--robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P33 - DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P33",
+        "--demo",
+        "--index",
+        "1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P33 - ROBOT - requiere perfil y armado",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P33",
+        "--robot",
+        "--index",
+        "${input:bumiControlTeachIndex}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P34 - DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P34",
+        "--demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P34 - ROBOT - requiere perfil y armado",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P34",
+        "--robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P35 - DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P35",
+        "--demo",
+        "--x",
+        "0.02",
+        "--seconds",
+        "0.25"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P35 - ROBOT - requiere perfil y armado",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P35",
+        "--robot",
+        "--x",
+        "0.02",
+        "--seconds",
+        "0.25"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P36 - DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P36",
+        "--demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: control P36 - ROBOT - solo lectura",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/lanzador_control.py",
+        "--case",
+        "P36",
+        "--robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: reposo - DEMO sin modificar perfil",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/calibrar_reposo.py",
+        "--demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: reposo - ROBOT capturar y completar perfil",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/calibrar_reposo.py",
+        "--robot",
+        "--apply-profile"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "BUMI: reposo - pruebas locales",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/control_acotado/test_reposo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bumiControlTeachIndex",
+      "type": "promptString",
+      "description": "Índice REAL identificado de la acción enseñada (P33). No adivinar."
+    }
+  ]
+}
