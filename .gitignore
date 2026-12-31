@@ -7,3 +7,9 @@ highcontrol
 example_high
 example_low
 out
+__pycache__/
+.pytest_cache/
+.venv/
+!/.vscode/
+/.vscode/*
+!/.vscode/mcp.json

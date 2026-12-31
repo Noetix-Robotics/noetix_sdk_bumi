@@ -1,0 +1,14 @@
+[project]
+name = "noetix-mcp"
+version = "0.1.0"
+description = "Safety-gated MCP server for the Noetix Bumi SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=2,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

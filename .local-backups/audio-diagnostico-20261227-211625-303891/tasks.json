@@ -1,0 +1,146 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BUMI: configure",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "wsl-bumi"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "BUMI: build",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "wsl-bumi"
+      ],
+      "dependsOn": "BUMI: configure",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "BUMI: verify offline",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/verify_environment.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "dependsOn": "BUMI: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: telemetry DEMO",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/read_telemetry.py",
+        "--demo",
+        "--samples",
+        "3"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: telemetry ROBOT - solo lectura",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/read_telemetry.py",
+        "--robot",
+        "--timeout",
+        "15"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - comprobar entorno",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py",
+        "--sdk-check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - comprobar WAV",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BUMI: audio - ROBOT - reproducir WAV",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/audio_es/reproducir_saludo.py",
+        "--robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "CYCLONEDDS_URI": "file:///home/pmirr/projects/noetix_sdk_bumi/config/dds.xml",
+          "PYTHONPATH": "/home/pmirr/projects/noetix_sdk_bumi/build",
+          "LD_LIBRARY_PATH": "/home/pmirr/projects/noetix_sdk_bumi/dds/x86_64/lib:/home/pmirr/.local/opt/onnxruntime-linux-x64-1.22.0/lib"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

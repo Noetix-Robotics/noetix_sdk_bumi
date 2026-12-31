@@ -31,3 +31,36 @@ To build the examples inside this repository:
 
 ### Notice
 For more reference information, please go to [Bumi Document Center](https://web.noetixrobotics.com/docs/).
+
+## MCP server
+
+This repository includes a stdio Model Context Protocol server for robot status,
+high-level motion commands, emergency stopping, and media controls. VS Code is
+preconfigured in `.vscode/mcp.json`.
+
+Hardware access is disabled by default. Discovery and tool validation are safe
+in this mode, but hardware tools return an explicit error. To enable them, first
+make sure the SDK is built and the robot is in a safe, supervised state, then
+change `NOETIX_MCP_ALLOW_HARDWARE` from `0` to `1` in `.vscode/mcp.json` and
+restart the MCP server.
+
+Run the server manually with:
+
+```bash
+cd noetix_mcp
+uv run server.py
+```
+
+Open the MCP Inspector with:
+
+```bash
+cd noetix_mcp
+uv run mcp dev server.py
+```
+
+Run the server tests with:
+
+```bash
+cd noetix_mcp
+uv run pytest
+```
